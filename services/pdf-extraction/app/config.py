@@ -1,5 +1,6 @@
 """Configuration settings for PDF extraction service."""
 
+from pydantic import Field
 from pydantic_settings import BaseSettings
 
 
@@ -12,7 +13,7 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
 
     # Google Gemini settings
-    gemini_api_key: str = "AIzaSyDurj7hebJLQkLqhqcDikRbg17QK1qsW64"
+    gemini_api_key: str = Field(pattern=r"\S", repr=False)
     gemini_model: str = "gemini-2.0-flash-exp"
     gemini_timeout: int = 300  # 5 minutes
 
